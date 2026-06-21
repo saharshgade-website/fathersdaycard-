@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Father's Day 💛</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.2/babel.min.js"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #0A1628; }
+
+    @keyframes twinkle {
+      0%, 100% { transform: scale(1); opacity: 0.7; }
+      50% { transform: scale(1.4); opacity: 1; }
+    }
+    @keyframes fall {
+      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(520px) rotate(540deg); opacity: 0; }
+    }
+    @keyframes float-up {
+      0% { transform: translateY(0); opacity: 0; }
+      20% { opacity: 1; }
+      100% { transform: translateY(-160px); opacity: 0; }
+    }
+    @keyframes flap-open {
+      from { transform: rotateX(0deg); }
+      to { transform: rotateX(-180deg); }
+    }
+    @keyframes slide-up {
+      from { transform: translateY(60px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    @keyframes pulse-gold {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(201,168,76,0.5); }
+      50% { box-shadow: 0 0 0 14px rgba(201,168,76,0); }
+    }
+    @keyframes glow-heart {
+      0% { text-shadow: 0 0 0px red; transform: scale(1); }
+      50% { text-shadow: 0 0 20px red, 0 0 40px orange; transform: scale(1.3); }
+      100% { text-shadow: 0 0 0px red; transform: scale(1); }
+    }
+    @keyframes bob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+    .open-btn:hover {
+      transform: scale(1.06);
+      box-shadow: 0 0 24px rgba(201,168,76,0.5);
+    }
+    .heart-btn:hover { transform: scale(1.15); }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel">
+    const GOLD = "#C9A84C";
+    const NAVY = "#0A1628";
+    const MIDNAVY = "#1E3A5F";
+    const CREAM = "#F5F0E8";
+    const BLUE = "#7BA3C8";
+
+    function Star({ style }) {
+      return (
+        <div style={{
+          position: "absolute",
+          color: GOLD,
+          fontSize: style.size || 16,
+          opacity: style.opacity || 0.7,
+          top: style.top,
+          left: style.left,
+          animation: `twinkle ${style.duration || 2}s ease-in-out infinite`,
+          animationDelay: style.delay || "0s",
+        }}>★</div>
+      );
+    }
+
+    function Confetti({ active }) {
+      const pieces = React.useMemo(() => Array.from({ length: 24 }, (_, i) => ({
+        id: i,
+        left: `${Math.random() * 100}%`,
+        color: [GOLD, BLUE, "#E8D5A3", "#5B8DB8", "#fff"][i % 5],
+        size: 6 + Math.random() * 8,
+        delay: Math.random() * 0.6,
+        duration: 1.2 + Math.random() * 1,
+      })), [active]);
+
+      if (!active) return null;
+      return (
+        <div style={{ position: "absolute", inset: 0, pointerEvents: "none", overflow: "hidden", zIndex: 20 }}>
+          {pieces.map(p => (
+            <div key={p.id} style={{
+              position: "absolute",
+              top: "-10px",
+              left: p.left,
+              width: p.size,
+              height: p.size,
+              backgroundColor: p.color,
+              borderRadius: Math.random() > 0.5 ? "50%" : "2px",
+              animation: `fall ${p.duration}s ease-in ${p.delay}s forwards`,
+            }} />
+          ))}
+        </div>
+      );
+    }
+
+    function HeartBurst({ active }) {
+      if (!active) return null;
+      const hearts = ["❤️", "💛", "🧡", "💙"];
+      return (
+        <div style={{ position: "absolute", inset: 0, pointerEvents: "none", zIndex: 19 }}>
+          {hearts.map((h, i) => (
+            <div key={i} style={{
+              position: "absolute",
+              left: `${20 + i * 20}%`,
+              bottom: "30%",
+              fontSize: 24,
+              animation: `float-up 1.5s ease-out ${i * 0.15}s forwards`,
+              opacity: 0,
+            }}>{h}</div>
+          ))}
+        </div>
+      );
+    }
+
+    function App() {
+      const [phase, setPhase] = React.useState("envelope");
+      const [showConfetti, setShowConfetti] = React.useState(false);
+      const [showHearts, setShowHearts] = React.useState(false);
+      const [glowing, setGlowing] = React.useState(false);
+
+      const stars = [
+        { top: "8%",  left: "12%", size: 12, opacity: 0.5, duration: 2.1, delay: "0s" },
+        { top: "15%", left: "80%", size: 18, opacity: 0.7, duration: 1.8, delay: "0.3s" },
+        { top: "5%",  left: "55%", size: 10, opacity: 0.4, duration: 2.5, delay: "0.7s" },
+        { top: "75%", left: "6%",  size: 14, opacity: 0.5, duration: 1.9, delay: "0.2s" },
+        { top: "88%", left: "90%", size: 11, opacity: 0.6, duration: 2.3, delay: "0.5s" },
+        { top: "60%", left: "95%", size: 9,  opacity: 0.4, duration: 2,   delay: "1s" },
+      ];
+
+      function handleOpen() {
+        setPhase("opening");
+        setTimeout(() => {
+          setPhase("card");
+          setShowConfetti(true);
+          setShowHearts(true);
+          setTimeout(() => { setShowConfetti(false); setShowHearts(false); }, 2000);
+        }, 700);
+      }
+
+      function handleHeartClick() {
+        setGlowing(true);
+        setShowHearts(true);
+        setTimeout(() => { setGlowing(false); setShowHearts(false); }, 1500);
+      }
+
+      return (
+        <div style={{
+          minHeight: "100vh",
+          background: `radial-gradient(ellipse at 30% 20%, #1a2f52 0%, ${NAVY} 70%)`,
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          fontFamily: "'Georgia', serif",
+          position: "relative",
+          overflow: "hidden",
+        }}>
+          {stars.map((s, i) => <Star key={i} style={s} />)}
+          <Confetti active={showConfetti} />
+          <HeartBurst active={showHearts} />
+
+          {(phase === "envelope" || phase === "opening") && (
+            <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 28 }}>
+              <div style={{
+                width: 300,
+                height: 200,
+                position: "relative",
+                perspective: "800px",
+                animation: "bob 3s ease-in-out infinite",
+              }}>
+                <div style={{
+                  position: "absolute",
+                  inset: 0,
+                  background: `linear-gradient(160deg, #1a3560 0%, ${MIDNAVY} 100%)`,
+                  borderRadius: 12,
+                  border: `2px solid ${GOLD}`,
+                  boxShadow: `0 8px 40px rgba(0,0,0,0.5), inset 0 1px 0 rgba(201,168,76,0.2)`,
+                  overflow: "hidden",
+                }}>
+                  <div style={{
+                    position: "absolute",
+                    bottom: 0, left: 0, right: 0,
+                    height: "55%",
+                    background: `linear-gradient(135deg, transparent 50%, rgba(10,22,40,0.3) 50%)`,
+                  }} />
+                  <div style={{
+                    position: "absolute",
+                    bottom: 0, left: 0, right: 0,
+                    height: "55%",
+                    background: `linear-gradient(-135deg, transparent 50%, rgba(10,22,40,0.3) 50%)`,
+                  }} />
+                  <div style={{
+                    position: "absolute",
+                    bottom: "38%",
+                    left: "50%",
+                    transform: "translateX(-50%)",
+                    width: 44,
+                    height: 44,
+                    borderRadius: "50%",
+                    background: `radial-gradient(circle at 35% 35%, #e2b94f, ${GOLD})`,
+                    border: `2px solid #a07828`,
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    fontSize: 20,
+                    boxShadow: "0 2px 8px rgba(0,0,0,0.4)",
+                    zIndex: 5,
+                  }}>👨</div>
+                </div>
+                <div style={{
+                  position: "absolute",
+                  top: 0, left: 0, right: 0,
+                  height: "52%",
+                  transformOrigin: "top center",
+                  transformStyle: "preserve-3d",
+                  animation: phase === "opening" ? "flap-open 0.7s ease-in-out forwards" : "none",
+                  zIndex: 10,
+                }}>
+                  <div style={{
+                    width: "100%",
+                    height: "100%",
+                    background: `linear-gradient(160deg, #223f72 0%, ${MIDNAVY} 100%)`,
+                    borderRadius: "12px 12px 0 0",
+                    border: `2px solid ${GOLD}`,
+                    borderBottom: "none",
+                    clipPath: "polygon(0 0, 100% 0, 50% 100%)",
+                  }} />
+                </div>
+                <div style={{
+                  position: "absolute",
+                  top: "28%",
+                  left: "50%",
+                  transform: "translateX(-50%)",
+                  color: GOLD,
+                  fontSize: 18,
+                  fontStyle: "italic",
+                  letterSpacing: 2,
+                  whiteSpace: "nowrap",
+                  textShadow: "0 1px 4px rgba(0,0,0,0.5)",
+                }}>For Dad ✦</div>
+              </div>
+
+              <button
+                className="open-btn"
+                onClick={handleOpen}
+                disabled={phase === "opening"}
+                style={{
+                  background: `linear-gradient(135deg, ${GOLD}, #a07828)`,
+                  color: NAVY,
+                  border: "none",
+                  borderRadius: 40,
+                  padding: "13px 36px",
+                  fontSize: 16,
+                  fontFamily: "Georgia, serif",
+                  fontWeight: "bold",
+                  cursor: "pointer",
+                  letterSpacing: 1,
+                  transition: "all 0.2s",
+                  animation: "pulse-gold 2s infinite",
+                  boxShadow: "0 4px 20px rgba(201,168,76,0.35)",
+                }}>
+                {phase === "opening" ? "Opening…" : "Open Your Card 💌"}
+              </button>
+            </div>
+          )}
+
+          {phase === "card" && (
+            <div style={{
+              animation: "slide-up 0.6s ease-out forwards",
+              maxWidth: 380,
+              width: "92%",
+            }}>
+              <div style={{
+                background: CREAM,
+                borderRadius: 20,
+                boxShadow: `0 20px 80px rgba(0,0,0,0.6), 0 0 0 2px ${GOLD}`,
+                overflow: "hidden",
+              }}>
+                <div style={{
+                  background: `linear-gradient(135deg, ${NAVY} 0%, ${MIDNAVY} 100%)`,
+                  padding: "32px 28px 24px",
+                  textAlign: "center",
+                  borderBottom: `3px solid ${GOLD}`,
+                }}>
+                  <div style={{ fontSize: 52, marginBottom: 4 }}>👨‍👦</div>
+                  <div style={{
+                    color: GOLD,
+                    fontSize: 11,
+                    letterSpacing: 4,
+                    textTransform: "uppercase",
+                    marginBottom: 6,
+                    fontFamily: "sans-serif",
+                  }}>Happy Father's Day</div>
+                  <div style={{
+                    color: CREAM,
+                    fontSize: 28,
+                    fontStyle: "italic",
+                    lineHeight: 1.3,
+                  }}>To the world's<br />greatest Dad</div>
+                  <div style={{ color: GOLD, fontSize: 22, marginTop: 10, letterSpacing: 6 }}>✦ ✦ ✦</div>
+                </div>
+
+                <div style={{ padding: "28px 28px 24px", background: CREAM }}>
+                  <p style={{
+                    color: "#2a2a2a",
+                    fontSize: 15,
+                    lineHeight: 1.8,
+                    margin: "0 0 20px",
+                    textAlign: "center",
+                    fontStyle: "italic",
+                  }}>
+                    Thank you for always being there —<br />
+                    for your wisdom, your patience,<br />
+                    and for believing in me<br />
+                    even when I didn't believe in myself.
+                  </p>
+
+                  <div style={{
+                    borderTop: `1px solid ${GOLD}`,
+                    borderBottom: `1px solid ${GOLD}`,
+                    padding: "16px 0",
+                    margin: "0 0 22px",
+                    display: "flex",
+                    justifyContent: "space-around",
+                  }}>
+                    {["🏆 My Hero", "🌟 My Guide", "❤️ My Dad"].map((item, i) => (
+                      <div key={i} style={{
+                        textAlign: "center",
+                        color: MIDNAVY,
+                        fontSize: 13,
+                        fontFamily: "sans-serif",
+                        fontWeight: "bold",
+                      }}>{item}</div>
+                    ))}
+                  </div>
+
+                  <p style={{
+                    color: "#444",
+                    fontSize: 14,
+                    lineHeight: 1.7,
+                    textAlign: "center",
+                    margin: "0 0 22px",
+                    fontFamily: "sans-serif",
+                  }}>
+                    You make every ordinary day feel extraordinary.<br />
+                    I love you more than words can say. 💛
+                  </p>
+
+                  <div style={{ textAlign: "center" }}>
+                    <button
+                      className="heart-btn"
+                      onClick={handleHeartClick}
+                      style={{
+                        background: "none",
+                        border: `2px solid ${GOLD}`,
+                        borderRadius: 40,
+                        padding: "10px 28px",
+                        cursor: "pointer",
+                        fontSize: 22,
+                        color: MIDNAVY,
+                        fontFamily: "Georgia, serif",
+                        display: "inline-flex",
+                        alignItems: "center",
+                        gap: 8,
+                        transition: "transform 0.15s",
+                        animation: glowing ? "glow-heart 0.6s ease-in-out" : "none",
+                      }}>
+                      <span>❤️</span>
+                      <span style={{ fontSize: 14, fontWeight: "bold", letterSpacing: 1 }}>Send Love</span>
+                    </button>
+                  </div>
+                </div>
+
+                <div style={{
+                  background: MIDNAVY,
+                  padding: "14px",
+                  textAlign: "center",
+                  color: GOLD,
+                  fontSize: 13,
+                  fontStyle: "italic",
+                  letterSpacing: 1,
+                }}>
+                  With all my love ✦ Happy Father's Day 2026
+                </div>
+              </div>
+            </div>
+          )}
+        </div>
+      );
+    }
+
+    ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+  </script>
+</body>
+</html>
